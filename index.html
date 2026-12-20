@@ -126,21 +126,86 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(max-width:900px){.venta{grid-template-columns:1fr}.carrito{position:static}.grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}}
 @media(max-width:560px){header h1{font-size:23px}nav button{min-width:calc(50% - 6px);font-size:20px;min-height:62px}.cats button{flex:1 1 calc(50% - 6px);font-size:18px;min-height:58px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.prod{min-height:222px;padding:9px}.prod .emoji{font-size:48px;height:92px;line-height:92px}.prod img{height:92px}.prod b{font-size:19px}.prod .precio{font-size:25px}.total{font-size:42px}.division .cifras{grid-template-columns:1fr}}
 }
+
+/* ===== Versión 6: aún más serio, tipo VEXA (solo pantalla) ===== */
+@media screen{
+:root{--tinta:#1e293b;--suave:#64748b;--borde:#cbd5e1;--fondo:#eef1f4;--oscuro:#263238;--marca:#33566e;--verde:#2f5d46;--sombra:none}
+body{background:var(--fondo)}
+header{background:var(--oscuro);padding:12px 16px}
+header h1{font-size:25px;font-weight:700;letter-spacing:.4px}
+nav{gap:0;padding:0;background:#dfe5ea;border-bottom:2px solid #9fb0bd;box-shadow:none}
+nav button{border:0;border-right:1px solid #b8c4cf;border-radius:0;background:transparent;min-height:64px;font-size:21px}
+nav button:last-child{border-right:0}
+nav button.act{background:#fff;color:var(--oscuro);box-shadow:inset 0 -4px 0 var(--marca)}
+button,.grande,.cats button,.prod,.carrito,.tarjeta,.kpi,.check,.division,.division .cifra,.pagoParcial,input,select,textarea,.prod img,.prod .emoji,.prod .catChip,.qty button,.desc button,.total,.aviso,header select{border-radius:3px!important}
+.grande{border:1px solid #94a3b8;background:#fff}
+.primario{background:var(--marca);border-color:var(--marca)}
+.verde{background:var(--verde);border-color:var(--verde)}
+.rojo{background:#3f4750;border-color:#3f4750;color:#fff}
+.aviso{border:1px solid #94a3b8;background:#e8edf1;color:var(--tinta)}
+.cats{gap:6px}
+.cats button{border:1px solid #aebbc7;border-top:4px solid var(--cat,#64748b);background:#f7f9fa}
+.cats button.act{background:#dde6ec;border-color:#7d93a5;box-shadow:inset 0 -3px 0 var(--cat,#64748b)}
+.prod{border:1px solid #aebbc7;border-top:5px solid var(--cat);box-shadow:none;background:#fff}
+.prod:active{transform:none;background:#f1f5f7}
+.prod .emoji{background:#eef2f4}
+.prod .catChip{background:#eef2f4;color:#475569}
+.carrito{border:1px solid #9fb0bd;box-shadow:none}
+.carrito h2{background:var(--oscuro);border-radius:0!important}
+.total{background:var(--oscuro)}
+.desc button,.qty button,.pagoParcial button{background:#f7f9fa;border-color:#aebbc7}
+.desc button.act{background:var(--marca);border-color:var(--marca)}
+input,select,textarea{border-color:#94a3b8}
+.tarjeta,.kpi{border:1px solid #aebbc7;box-shadow:none}
+.tarjeta{border-left:5px solid var(--cat,#94a3b8)}
+.barra{background:#dde3e8;border-radius:2px}.barra i{background:#52616e}
+.modal .caja{border-radius:4px 4px 0 0}
+.check{background:#f7f9fa;border-color:#aebbc7}
+.division{background:#e9eef2;border-color:#aebbc7}
+.division .pendiente b{color:var(--oscuro)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4a7a96;outline-offset:1px}
+footer{color:#64748b}
+}
+
+/* Elegante, no simpático */
+@media screen{
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eceff1}
+header{background:#fff;color:#263238;border-bottom:1px solid #b6c2cc;padding:16px 20px}
+header h1{font-size:24px;font-weight:650;letter-spacing:2.5px}
+header label{color:#546e7a;font-size:15px;letter-spacing:.6px;text-transform:uppercase}
+header select{border:1px solid #b6c2cc;background:#fff;font-weight:600}
+nav{background:#fff;border-bottom:1px solid #b6c2cc}
+nav button{font-size:18px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#455a64;min-height:58px}
+nav button.act{color:#263238;box-shadow:inset 0 -3px 0 #33566e;background:#f4f7f8}
+main{padding:20px}
+.cats button{font-weight:600;letter-spacing:.4px;background:#fff}
+.prod{padding:14px;gap:8px}
+.prod .emoji{font-size:44px;filter:grayscale(.45);background:#f0f3f4}
+.prod b{font-weight:650;letter-spacing:.2px}
+.prod .precio{font-weight:700}
+.carrito h2{background:#fff;color:#263238;border-bottom:2px solid #33566e;font-size:21px;letter-spacing:1.4px;text-transform:uppercase;padding:2px 0 12px;margin:0 0 8px}
+.total{background:#263238;font-weight:700;letter-spacing:1px}
+.grande{font-weight:650;letter-spacing:.5px}
+#cobrar{letter-spacing:2px}
+.tarjeta h2{font-weight:650;letter-spacing:.6px}
+th{text-transform:uppercase;letter-spacing:.8px;font-size:14px;color:#546e7a}
+}
 </style></head><body>
-<header><h1>🔥 TPV THE FLAMES</h1>
+<header><h1>TPV THE FLAMES</h1>
 <label>Empleado <select id="empleadoSel" style="width:auto;margin:0"></select></label></header>
 <nav>
-<button data-tab="vender" class="act">🛒 Vender</button>
-<button data-tab="catalogo">📋 Catálogo</button>
-<button data-tab="totales">📊 Totales</button>
-<button data-tab="ajustes">⚙️ Ajustes</button>
+<button data-tab="vender" class="act">Vender</button>
+<button data-tab="catalogo">Catálogo</button>
+<button data-tab="totales">Totales</button>
+<button data-tab="ajustes">Ajustes</button>
+<button data-tab="manual">Manual</button>
 </nav>
 <main>
 <section id="tab-vender">
-<div id="avisoPrecios" class="aviso oculto">⚠️ Los productos están a 0,00 €. Ve a «📋 Catálogo», toca un producto y pon su precio.</div>
+<div id="avisoPrecios" class="aviso oculto">⚠️ Los productos están a 0,00 €. Ve a «Catálogo», toca un producto y pon su precio.</div>
 <div class="cats" id="cats"></div>
 <div class="venta"><div class="grid" id="grid"></div>
-<aside class="carrito"><h2 style="margin-top:0">🧾 Ticket actual</h2>
+<aside class="carrito"><h2 style="margin-top:0">Ticket actual</h2>
 <div id="lineas"><p class="detalle">Toca un producto para añadirlo.</p></div>
 <h3>Descuento (amigos / conocidos)</h3>
 <div class="desc" id="descBtns"></div>
@@ -148,7 +213,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <div><label>o descuento €</label><input id="descEur" type="number" min="0" step="0.10" value="0"></div></div>
 <label>Motivo del descuento (opcional)</label><input id="descMotivo" placeholder="Ej.: amigo, staff…">
 <div id="resumen"></div><div class="total" id="total">0,00 €</div>
-<button class="grande" id="btnDividir" style="margin-bottom:12px">👥 Dividir ticket entre varias personas</button>
+<button class="grande" id="btnDividir" style="margin-bottom:12px">Dividir ticket entre varias personas</button>
 <div id="zonaDivision" class="division oculto">
 <h3>👥 Cobrar por separado</h3>
 <label>¿Entre cuántas personas?</label>
@@ -167,10 +232,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <button class="grande" id="cancelarDivision">✕ Cancelar división</button>
 </div>
 <label>Forma de pago</label>
-<div class="desc" id="pagoBtns"><button data-pago="efectivo" class="act">💵 Efectivo</button><button data-pago="tarjeta">💳 Tarjeta</button></div>
+<div class="desc" id="pagoBtns"><button data-pago="efectivo" class="act">Efectivo</button><button data-pago="tarjeta">Tarjeta</button></div>
 <div id="zonaEfectivo"><label>Dinero entregado (€)</label><input id="entregado" type="number" min="0" step="0.10" placeholder="Ej.: 20">
 <div class="desc" id="billetes"></div><p id="cambio" style="font-size:22px;font-weight:800"></p></div>
-<button class="grande verde" id="cobrar">✅ COBRAR</button>
+<button class="grande verde" id="cobrar">COBRAR</button>
 <button class="grande" id="vaciar" style="margin-top:8px">🗑️ Vaciar ticket</button>
 </aside></div></section>
 
@@ -194,8 +259,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <label>Nombre</label><input id="ajNombre"><label>Teléfono</label><input id="ajTel">
 <label>Web</label><input id="ajWeb"><label>IVA incluido en precios (%)</label><input id="ajIva" type="number" min="0" max="30" step="0.5">
 <button class="grande primario" id="guardarAjustes">💾 Guardar ajustes</button></div>
-<div class="tarjeta"><h2>🖨️ Impresión de tickets</h2>
-<p>Al cobrar, «<b>Imprimir ambos</b>» saca primero el <b>ticket de cocina</b> (sin precios, letra grande, ingredientes a quitar, extras y notas) y después el <b>ticket del cliente</b>, los dos con el <b>mismo número de pedido</b>, correlativo cada día y empezando en 1. Formato pensado para ticketera de 80 mm; en el diálogo de impresión elige tu impresora. Desde «📊 Totales» puedes <b>reimprimir ambos</b> en cualquier venta del día.</p></div>
+<div class="tarjeta"><h2>Impresión de tickets</h2>
+<p>Al cobrar, «<b>Imprimir ambos</b>» saca primero el <b>ticket de cocina</b> (sin precios, letra grande, ingredientes a quitar, extras y notas) y después el <b>ticket del cliente</b>, los dos con el <b>mismo número de pedido</b>, correlativo cada día y empezando en 1. Formato pensado para ticketera de 80 mm; en el diálogo de impresión elige tu impresora. Desde «Totales» puedes <b>reimprimir ambos</b> en cualquier venta del día.</p></div>
 <div class="tarjeta"><h2>Empleados</h2><div id="listaEmpleados"></div>
 <label>Nuevo empleado</label><input id="nuevoEmpleado" placeholder="Nombre">
 <button class="grande" id="addEmpleado">➕ Añadir empleado</button></div>
@@ -209,8 +274,36 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <button class="grande rojo" id="borrarVentas" style="margin-top:8px">🗑️ Borrar todas las ventas</button>
 <button class="grande" id="actualizar" style="margin-top:8px">⬆️ Actualizar a la última versión</button></div>
 </section>
+
+<section id="tab-manual" class="oculto">
+<div class="tarjeta"><h2>Manual del TPV THE FLAMES</h2>
+<p>Todo está dentro de la app, sin salir. Las pestañas están <b>arriba del todo</b>: «Vender», «Catálogo», «Totales», «Ajustes» y esta, «Manual». Arriba a la derecha eliges el <b>empleado</b> que está vendiendo.</p>
+<button class="grande primario" onclick="window.print()">🖨️ Imprimir o guardar este manual en PDF</button></div>
+
+<div class="tarjeta"><h2>1. Antes de vender: poner los precios</h2>
+<p>La carta viene cargada a <b>0,00 €</b>. Toca arriba «<b>Catálogo</b>», toca un producto, escribe su <b>precio</b> (y si quieres el <b>gramaje</b>, los <b>ingredientes</b>, los <b>extras con su precio</b> y una <b>foto</b> con la cámara o la galería) y guarda. Con «<b>➕ Nuevo producto</b>», arriba del Catálogo, das de alta artículos nuevos; también puedes duplicar, ocultar o borrar productos.</p></div>
+
+<div class="tarjeta"><h2>2. Vender</h2>
+<p>En «<b>Vender</b>» toca primero la <b>categoría</b> y después la <b>tarjeta grande del producto</b>. Se abre su ficha: desmarca lo que el cliente <b>no</b> quiere (sale en cocina como «❌ SIN»), marca <b>extras</b>, pon la <b>cantidad</b>, un <b>precio especial</b> si hace falta y una <b>nota</b> para cocina. El ticket se va formando a la derecha (en el móvil, debajo).</p>
+<p><b>Descuento a un conocido:</b> en el ticket, toca un botón de porcentaje o escribe el descuento en <b>%</b> o en <b>€</b>, con el motivo si quieres.</p></div>
+
+<div class="tarjeta"><h2>3. Cobrar e imprimir los dos tickets</h2>
+<p>Elige «<b>Efectivo</b>» o «<b>Tarjeta</b>». En efectivo, toca el billete que te dan o escribe el dinero entregado y la app dice el <b>cambio</b>. Después toca el botón grande «<b>COBRAR</b>».</p>
+<p>Al cobrar toca «<b>🖨️ Imprimir ambos (cocina + cliente)</b>»: sale primero el <b>ticket de cocina</b> (letra grande, sin precios, con lo que hay que quitar, los extras y las notas) y después el <b>del cliente</b>, los dos con el <b>mismo número de pedido</b>. El número empieza en 1 cada día. Formato para ticketera de <b>80 mm</b>; si la tuya es de 58 mm, dímelo y ajusto el ancho.</p></div>
+
+<div class="tarjeta"><h2>4. Dividir el ticket entre varias personas</h2>
+<p>Con los productos ya en el ticket, toca «<b>Dividir ticket entre varias personas</b>», justo encima de la forma de pago. Toca cuántas personas son (2, 3, 4…) y la app propone la <b>parte igual</b> de cada uno.</p>
+<p>Si alguien paga una cantidad distinta, escribe ese importe en «<b>Importe de este pago</b>»: se <b>descuenta de lo que queda</b> y arriba ves siempre «<b>Ya pagado</b>» y «<b>Queda por pagar</b>». Para cada pago eliges efectivo o tarjeta y tocas «<b>✅ Registrar este pago</b>». Cuando ya no queda nada, el botón pasa a «<b>✅ Completar cobro</b>» y se imprimen los dos tickets como siempre. Si te equivocas, la papelera 🗑️ quita ese pago.</p></div>
+
+<div class="tarjeta"><h2>5. Totales, devoluciones y reimprimir</h2>
+<p>En «<b>Totales</b>» eliges el <b>día</b> y ves lo vendido, tickets, ticket medio, efectivo y tarjeta, descuentos, totales <b>por empleado</b> y <b>por hora</b> y los productos más vendidos. En cada venta del día puedes <b>reimprimir ambos tickets</b> con su número original, hacer una <b>devolución</b> o <b>anular</b> la venta. Con «<b>⬇️ Exportar ventas CSV</b>» bajas las ventas para abrirlas en Excel.</p></div>
+
+<div class="tarjeta"><h2>6. Ajustes y copia de seguridad</h2>
+<p>En «<b>Ajustes</b>» pones el nombre, teléfono y web que salen en el ticket, el <b>IVA incluido</b> y los <b>empleados</b>. Todo se guarda <b>en este aparato</b> y funciona <b>sin internet</b> tras la primera carga, así que de vez en cuando toca «<b>⬇️ Descargar copia completa</b>» y guarda el archivo: con él se restaura todo en otro aparato.</p>
+<p><b>Primera prueba recomendada:</b> pon precio a dos o tres productos, haz una venta de prueba con un descuento, divide el ticket entre dos personas pagando una en efectivo y otra con tarjeta, e imprime ambos tickets en tu impresora. Si algo sale cortado o pequeño, dímelo y lo ajusto a tu ticketera.</p></div>
+</section>
 </main>
-<footer>TPV THE FLAMES · Versión 4 · Android · Windows · tablet · PC</footer>
+<footer>TPV THE FLAMES · Versión 6 · Android · Windows · tablet · PC</footer>
 <div id="modalZona"></div>
 <script>
 "use strict";
@@ -219,7 +312,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const diaLocal=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const EMOJI={"Salchichas":"🌭","Barbacoa":"🔥","Hamburguesas":"🍔","Hot dogs y patatas":"🌭","Bebidas":"🥤","Postres":"🍰"};
-const COLORES_CAT={"Todas":["#334155","#f1f5f9"],"Salchichas":["#92400e","#faf6ef"],"Barbacoa":["#991b1b","#faf1f1"],"Hamburguesas":["#854d0e","#faf8ec"],"Hot dogs y patatas":["#9d174d","#faf1f5"],"Bebidas":["#075985","#eff6fa"],"Postres":["#5b21b6","#f5f2fa"]};
+const COLORES_CAT={"Todas":["#334155","#f1f5f9"],"Salchichas":["#57534e","#f5f5f4"],"Barbacoa":["#3f6212","#f4f7ec"],"Hamburguesas":["#475569","#f1f5f9"],"Hot dogs y patatas":["#365314","#f2f5e9"],"Bebidas":["#155e75","#eef6f8"],"Postres":["#44403c","#f5f5f4"]};
 const colorCat=c=>{const x=COLORES_CAT[c]||["#115e59","#eff7f6"];return `--cat:${x[0]};--catbg:${x[1]}`};
 function seed(){const P=(categoria,nombre,ing,gramaje="")=>({id:uid()+nombre,categoria,nombre,precio:0,gramaje,descripcion:"",ingredientes:ing,extras:[{nombre:"Queso extra",precio:0},{nombre:"Bacon extra",precio:0},{nombre:"Huevo frito",precio:0},{nombre:"Salsa extra",precio:0}],imagen:"",activo:true});
 return [
@@ -255,7 +348,7 @@ const guardar=()=>{try{localStorage.setItem("tpv-flames-v1",JSON.stringify(S))}c
 let catAct="Todas",carrito=[],pago="efectivo",dividiendo=false,pagosParciales=[];
 const r2=n=>Math.round((+n||0)*100)/100;
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("act",x===b));
-["vender","catalogo","totales","ajustes"].forEach(t=>$("tab-"+t).classList.toggle("oculto",t!==b.dataset.tab));
+["vender","catalogo","totales","ajustes","manual"].forEach(t=>$("tab-"+t).classList.toggle("oculto",t!==b.dataset.tab));
 if(b.dataset.tab==="totales")pintarTotales();if(b.dataset.tab==="catalogo")pintarCatalogo();if(b.dataset.tab==="ajustes")pintarAjustes()});
 function pintarEmpleados(){$("empleadoSel").innerHTML=S.empleados.map(e=>`<option ${e===S.empleado?"selected":""}>${e}</option>`).join("")}
 $("empleadoSel").onchange=e=>{S.empleado=e.target.value;guardar()};
@@ -312,13 +405,13 @@ const restantes=Math.max(1,n-pagosParciales.length);
 return r2(Math.min(pend,restantes===1?pend:Math.round(totalesCarrito().total/n*100)/100))};
 function pintarDivision(){
 $("zonaDivision").classList.toggle("oculto",!dividiendo);
-$("btnDividir").textContent=dividiendo?"👥 Dividiendo ticket (toca para ocultar)":"👥 Dividir ticket entre varias personas";
-if(!dividiendo){$("cobrar").textContent="✅ COBRAR";return}
+$("btnDividir").textContent=dividiendo?"Dividiendo ticket (toca para ocultar)":"Dividir ticket entre varias personas";
+if(!dividiendo){$("cobrar").textContent="COBRAR";return}
 const t=totalesCarrito(),n=numPersonasVal(),pag=pagadoParcial(),pend=r2(t.total-pag);
 $("divCadaUno").textContent=eur(n?r2(t.total/n):0);
 $("divPagado").textContent=eur(pag);
 $("divPendiente").textContent=eur(Math.max(0,pend));
-$("listaPagosParciales").innerHTML=pagosParciales.length?pagosParciales.map((p,x)=>`<div class="pagoParcial"><span><b>Pago ${x+1}:</b> ${p.pago==="efectivo"?"💵 Efectivo":"💳 Tarjeta"} · <b>${eur(p.importe)}</b>${p.pago==="efectivo"&&p.entregado>p.importe?`<br><span class="detalle">Entregado ${eur(p.entregado)} · Cambio ${eur(p.entregado-p.importe)}</span>`:""}</span><button data-quitar-pago="${x}" title="Quitar este pago">🗑️</button></div>`).join("")
+$("listaPagosParciales").innerHTML=pagosParciales.length?pagosParciales.map((p,x)=>`<div class="pagoParcial"><span><b>Pago ${x+1}:</b> ${p.pago==="efectivo"?"Efectivo":"Tarjeta"} · <b>${eur(p.importe)}</b>${p.pago==="efectivo"&&p.entregado>p.importe?`<br><span class="detalle">Entregado ${eur(p.entregado)} · Cambio ${eur(p.entregado-p.importe)}</span>`:""}</span><button data-quitar-pago="${x}" title="Quitar este pago">🗑️</button></div>`).join("")
 +(pend<0?`<p style="color:#991b1b;font-weight:800">⚠️ Se ha pagado ${eur(-pend)} de más (quizá cambió el ticket). Quita un pago para corregirlo.</p>`:"")
 :'<p class="detalle">Todavía no se ha registrado ningún pago.</p>';
 $("listaPagosParciales").querySelectorAll("[data-quitar-pago]").forEach(b=>b.onclick=()=>{pagosParciales.splice(+b.dataset.quitarPago,1);pintarCarrito()});
@@ -331,7 +424,7 @@ $("cambio").textContent=pago==="efectivo"&&e>0&&objetivo>0?(e>=objetivo?"Cambio:
 $("descBtns").innerHTML=[0,5,10,15,20,50,100].map(d=>`<button data-d="${d}">${d}%</button>`).join("");
 $("descBtns").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("descPct").value=b.dataset.d;$("descEur").value=0;pintarCarrito()});
 $("billetes").innerHTML=[5,10,20,50].map(v=>`<button data-v="${v}">${v} €</button>`).join("")+'<button data-v="exacto">Exacto</button>';
-$("billetes").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("entregado").value=b.dataset.v==="exacto"?totalesCarrito().total.toFixed(2):b.dataset.v;pintarCambio()});
+$("billetes").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("entregado").value=b.dataset.v==="exacto"?(dividiendo?(parseFloat(String($("importePago").value).replace(",","."))||0):totalesCarrito().total).toFixed(2):b.dataset.v;pintarCambio()});
 $("pagoBtns").querySelectorAll("button").forEach(b=>b.onclick=()=>{pago=b.dataset.pago;
 $("pagoBtns").querySelectorAll("button").forEach(x=>x.classList.toggle("act",x===b));
 $("zonaEfectivo").classList.toggle("oculto",pago!=="efectivo");pintarCambio()});
@@ -367,7 +460,7 @@ ${l.nota?`<div class="detCliente">Nota: ${esc(l.nota)}</div>`:""}`).join("")}
 <div class="sep"></div><div class="lineaCliente"><span>Subtotal</span><span>${eur(v.bruto)}</span></div>
 ${v.desc?`<div class="lineaCliente"><span>Descuento${v.descMotivo?" ("+esc(v.descMotivo)+")":""}</span><span>−${eur(v.desc)}</span></div>`:""}
 <div class="totalCliente"><span>TOTAL</span><span>${eur(v.total)}</span></div>
-${(v.pagos&&v.pagos.length?v.pagos:[{importe:v.total,pago:v.pago,entregado:v.entregado}]).map((p,x)=>`<div class="lineaCliente"><span>Pago${v.pagos&&v.pagos.length>1?" "+(x+1):""}: ${p.pago==="efectivo"?"💵 Efectivo":"💳 Tarjeta"}</span><span>${eur(p.importe)}</span></div>
+${(v.pagos&&v.pagos.length?v.pagos:[{importe:v.total,pago:v.pago,entregado:v.entregado}]).map((p,x)=>`<div class="lineaCliente"><span>Pago${v.pagos&&v.pagos.length>1?" "+(x+1):""}: ${p.pago==="efectivo"?"Efectivo":"Tarjeta"}</span><span>${eur(p.importe)}</span></div>
 ${p.pago==="efectivo"&&p.entregado>p.importe?`<div class="detCliente">Entregado ${eur(p.entregado)} · Cambio ${eur(p.entregado-p.importe)}</div>`:""}`).join("")}
 ${iva?`<div class="detCliente">IVA incluido (${iva}%): ${eur(v.total-v.total/(1+iva/100))}</div>`:""}
 <div class="sep"></div><div class="centro grandeTicket">¡Gracias!</div></section>`}
@@ -471,8 +564,8 @@ const neto=cob.reduce((a,v)=>a+v.total,0)-dev.reduce((a,v)=>a+v.total,0);
 const suma=(lista,f)=>lista.reduce((a,v)=>a+f(v),0);
 $("kpis").innerHTML=[["💶 Neto del día",eur(neto)],["🧾 Tickets",cob.length],
 ["🎟️ Ticket medio",eur(cob.length?suma(cob,v=>v.total)/cob.length:0)],
-["💵 Efectivo",eur(suma(cob,v=>importeMetodo(v,"efectivo"))-suma(dev,v=>importeMetodo(v,"efectivo")))],
-["💳 Tarjeta",eur(suma(cob,v=>importeMetodo(v,"tarjeta"))-suma(dev,v=>importeMetodo(v,"tarjeta")))],
+["Efectivo",eur(suma(cob,v=>importeMetodo(v,"efectivo"))-suma(dev,v=>importeMetodo(v,"efectivo")))],
+["Tarjeta",eur(suma(cob,v=>importeMetodo(v,"tarjeta"))-suma(dev,v=>importeMetodo(v,"tarjeta")))],
 ["🏷️ Descuentos",eur(suma(cob,v=>v.desc))],["↩️ Devoluciones",dev.length+" · "+eur(suma(dev,v=>v.total))]]
 .map(([t,v])=>`<div class="kpi">${t}<b>${v}</b></div>`).join("");
 const emp={};vs.forEach(v=>{emp[v.empleado]=emp[v.empleado]||{n:0,total:0,ef:0,tj:0};
@@ -486,7 +579,7 @@ $("porHora").innerHTML=horas.map((h,x)=>h?`<p style="margin:6px 0"><b>${String(x
 const prod={};cob.forEach(v=>v.lineas.forEach(l=>{prod[l.nombre]=prod[l.nombre]||{n:0,total:0};prod[l.nombre].n+=l.qty;prod[l.nombre].total+=lineaTotal(l)}));
 $("porProducto").innerHTML=Object.keys(prod).length?`<table><tr><th>Producto</th><th>Unidades</th><th>Importe</th></tr>${Object.entries(prod).sort((a,b)=>b[1].total-a[1].total).map(([n,d])=>`<tr><td>${n}</td><td>${d.n}</td><td>${eur(d.total)}</td></tr>`).join("")}</table>`:"<p>Sin ventas este día.</p>";
 $("listaVentas").innerHTML=vs.length?[...vs].reverse().map(v=>`<div class="linea"><b>Nº ${v.numDia||v.num}</b> ${new Date(v.fecha).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})} · ${v.empleado} · ${etiquetaPago(v)} · <b>${eur(v.total)}</b>
-${v.estado!=="cobrada"?`<span style="color:#b91c1c;font-weight:800">${v.estado.toUpperCase()}</span>`:""}
+${v.estado!=="cobrada"?`<span style="color:#334155;font-weight:800">${v.estado.toUpperCase()}</span>`:""}
 <div class="detalle">${v.lineas.map(l=>l.qty+"× "+l.nombre).join(", ")}${v.desc?" · descuento "+eur(v.desc):""}</div>
 <button class="grande" style="width:auto" data-re="${v.id}">🖨️ Reimprimir ambos</button>
 ${v.estado==="cobrada"?`<button class="grande" style="width:auto" data-dev="${v.id}">↩️ Devolución</button>
