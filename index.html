@@ -57,6 +57,63 @@ button,.no-print{display:none!important}.ticketPrint{border:0;max-width:none;wid
 body.print-cocina .ticketPrint.cliente,body.print-cliente .ticketPrint.cocina{display:none!important}
 body.print-cocina .ticketPrint.cocina,body.print-cliente .ticketPrint.cliente{page-break-after:auto;break-after:auto}}
 footer{padding:16px;text-align:center;color:#57534e}
+
+/* ===== TPV muy visual (solo pantalla; la impresión de tickets no cambia) ===== */
+@media screen{
+:root{--tinta:#1c1917;--fuego:#c2410c;--fuego2:#9a3412;--verde:#15803d;--sombra:0 6px 18px rgba(60,25,0,.16)}
+body{background:linear-gradient(180deg,#fff7ed,#ffedd5 320px,#fff7ed);color:var(--tinta)}
+header{background:linear-gradient(90deg,#431407,#9a3412 55%,#ea580c);padding:14px 18px;box-shadow:var(--sombra)}
+header h1{font-size:32px;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+header label{font-size:19px;font-weight:800}
+header select{font-size:21px;font-weight:800;padding:14px 16px;border-radius:14px;min-height:58px}
+nav{gap:10px;padding:12px;background:rgba(255,237,213,.96);box-shadow:0 4px 14px rgba(60,25,0,.12)}
+nav button{min-height:74px;font-size:24px;font-weight:900;border:3px solid var(--fuego);border-radius:18px;box-shadow:var(--sombra)}
+nav button.act{background:linear-gradient(180deg,#ea580c,#c2410c);color:#fff;border-color:#7c2d12}
+main{padding:14px}
+.grande{min-height:68px;padding:18px;font-size:22px;font-weight:900;border-radius:16px;border-width:3px}
+.primario{background:linear-gradient(180deg,#ea580c,#c2410c)}
+.verde{background:linear-gradient(180deg,#16a34a,#15803d)}
+.aviso{font-size:20px;border-radius:16px;padding:16px}
+.cats{gap:10px;margin-bottom:14px}
+.cats button{flex:1 1 180px;min-height:68px;padding:14px 16px;font-size:22px;font-weight:900;border-radius:999px;border:4px solid var(--cat,#c2410c);background:var(--catbg,#fff);color:var(--tinta);box-shadow:var(--sombra)}
+.cats button.act{background:var(--cat,#c2410c);color:#fff}
+.venta{grid-template-columns:1fr 460px;gap:16px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.prod{--cat:#c2410c;--catbg:#ffedd5;position:relative;background:#fff;border:4px solid var(--cat);border-radius:22px;padding:12px;min-height:248px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:6px}
+.prod:active{transform:scale(.97)}
+.prod img{width:100%;height:118px;object-fit:cover;border-radius:14px}
+.prod .emoji{font-size:80px;height:118px;line-height:118px;background:linear-gradient(180deg,var(--catbg),#fff);border:3px solid var(--cat);border-radius:14px}
+.prod .catChip{align-self:flex-start;background:var(--cat);color:#fff;font-size:15px;font-weight:900;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.prod b{font-size:23px;line-height:1.15;margin:2px 0}
+.prod .precio{align-self:flex-start;font-size:32px;font-weight:900;color:#fff;background:var(--cat);padding:4px 16px;border-radius:999px;line-height:1.25}
+.prod .gramo{font-size:17px;font-weight:800;color:#44403c}
+.prod .detalle{font-size:15px;line-height:1.35}
+.carrito{border:4px solid #431407;border-radius:22px;padding:16px;top:112px;box-shadow:var(--sombra)}
+.carrito h2{font-size:28px;background:#431407;color:#fff;margin:-16px -16px 12px;padding:14px 16px;border-radius:18px 18px 0 0}
+.linea{padding:12px 0;border-bottom:2px solid #fed7aa;font-size:19px}
+.qty button{width:58px;height:58px;font-size:28px;font-weight:900;border-radius:14px;border:3px solid var(--fuego)}
+.total{font-size:52px;font-weight:900;text-align:center;background:#1c1917;color:#fde68a;border-radius:16px;padding:10px 6px;margin:12px 0}
+.desc{gap:8px}
+.desc button{flex:1 1 86px;min-height:60px;padding:14px 10px;font-size:21px;font-weight:900;border-radius:14px;border:3px solid var(--verde)}
+#pagoBtns button{min-height:72px;font-size:24px}
+#cobrar{min-height:92px;font-size:32px;letter-spacing:1px;box-shadow:var(--sombra)}
+#vaciar{min-height:58px;font-size:19px}
+#cambio{font-size:26px!important}
+input,select,textarea{padding:15px;font-size:20px;border:3px solid #a8a29e;border-radius:14px;min-height:58px}
+label{font-size:19px}
+.tarjeta{border:3px solid #fdba74;border-left:12px solid var(--cat,#fdba74);border-radius:18px;padding:18px;box-shadow:var(--sombra)}
+.tarjeta h2{font-size:26px;margin-top:0}
+.kpi{border-width:4px;border-radius:18px}.kpi b{font-size:36px}
+.modal .caja{width:min(760px,100%);border-radius:24px 24px 0 0;padding:22px}
+.modal .caja h2{font-size:32px;margin-top:0}
+.modal .precio{font-size:30px}
+.check{min-height:66px;border:3px solid #fdba74;border-radius:16px;padding:14px;font-size:21px;font-weight:700}
+.check input{width:34px;height:34px;flex:0 0 auto}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #2563eb;outline-offset:2px}
+@media(max-width:1100px){.venta{grid-template-columns:1fr 390px}.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+@media(max-width:900px){.venta{grid-template-columns:1fr}.carrito{position:static}.grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}}
+@media(max-width:560px){header h1{font-size:26px}nav button{min-width:calc(50% - 6px);font-size:21px;min-height:66px}.cats button{flex:1 1 calc(50% - 6px);font-size:19px;min-height:62px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.prod{min-height:228px;padding:9px}.prod .emoji{font-size:62px;height:96px;line-height:96px}.prod img{height:96px}.prod b{font-size:20px}.prod .precio{font-size:26px}.total{font-size:44px}}
+}
 </style></head><body>
 <header><h1>🔥 TPV THE FLAMES</h1>
 <label>Empleado <select id="empleadoSel" style="width:auto;margin:0"></select></label></header>
@@ -123,7 +180,7 @@ footer{padding:16px;text-align:center;color:#57534e}
 <button class="grande" id="actualizar" style="margin-top:8px">⬆️ Actualizar a la última versión</button></div>
 </section>
 </main>
-<footer>TPV THE FLAMES · Versión 2 · Android · Windows · tablet · PC</footer>
+<footer>TPV THE FLAMES · Versión 3 · Android · Windows · tablet · PC</footer>
 <div id="modalZona"></div>
 <script>
 "use strict";
@@ -132,6 +189,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const diaLocal=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const EMOJI={"Salchichas":"🌭","Barbacoa":"🔥","Hamburguesas":"🍔","Hot dogs y patatas":"🌭","Bebidas":"🥤","Postres":"🍰"};
+const COLORES_CAT={"Todas":["#431407","#e7e5e4"],"Salchichas":["#b45309","#fef3c7"],"Barbacoa":["#b91c1c","#fee2e2"],"Hamburguesas":["#a16207","#fef9c3"],"Hot dogs y patatas":["#be185d","#fce7f3"],"Bebidas":["#0369a1","#e0f2fe"],"Postres":["#7e22ce","#f3e8ff"]};
+const colorCat=c=>{const x=COLORES_CAT[c]||["#0f766e","#ccfbf1"];return `--cat:${x[0]};--catbg:${x[1]}`};
 function seed(){const P=(categoria,nombre,ing,gramaje="")=>({id:uid()+nombre,categoria,nombre,precio:0,gramaje,descripcion:"",ingredientes:ing,extras:[{nombre:"Queso extra",precio:0},{nombre:"Bacon extra",precio:0},{nombre:"Huevo frito",precio:0},{nombre:"Salsa extra",precio:0}],imagen:"",activo:true});
 return [
 P("Salchichas","Butifarra artesanal",["Butifarra","Pan","Lechuga","Tomate"]),
@@ -172,10 +231,10 @@ $("empleadoSel").onchange=e=>{S.empleado=e.target.value;guardar()};
 function categorias(){return["Todas",...new Set(S.productos.filter(p=>p.activo).map(p=>p.categoria))]}
 function pintarVenta(){
 $("avisoPrecios").classList.toggle("oculto",!S.productos.every(p=>!p.precio));
-$("cats").innerHTML=categorias().map(c=>`<button data-c="${c}" class="${c===catAct?"act":""}">${EMOJI[c]||"🍽️"} ${c}</button>`).join("");
+$("cats").innerHTML=categorias().map(c=>`<button data-c="${c}" style="${colorCat(c)}" class="${c===catAct?"act":""}">${EMOJI[c]||"🍽️"} ${c}</button>`).join("");
 $("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{catAct=b.dataset.c;pintarVenta()});
 const lista=S.productos.filter(p=>p.activo&&(catAct==="Todas"||p.categoria===catAct));
-$("grid").innerHTML=lista.map(p=>`<button class="prod" data-id="${p.id}">${p.imagen?`<img src="${p.imagen}" alt="">`:`<div class="emoji">${EMOJI[p.categoria]||"🍽️"}</div>`}<b>${p.nombre}</b><span class="precio">${eur(p.precio)}</span>${p.gramaje?`<div class="gramo">${p.gramaje}</div>`:""}${p.ingredientes.length?`<div class="detalle">${p.ingredientes.join(" · ")}</div>`:""}</button>`).join("")||"<p>No hay productos en esta categoría.</p>";
+$("grid").innerHTML=lista.map(p=>`<button class="prod" data-id="${p.id}" style="${colorCat(p.categoria)}">${p.imagen?`<img src="${p.imagen}" alt="">`:`<div class="emoji">${EMOJI[p.categoria]||"🍽️"}</div>`}<span class="catChip">${esc(p.categoria)}</span><b>${esc(p.nombre)}</b><span class="precio">${eur(p.precio)}</span>${p.gramaje?`<div class="gramo">⚖️ ${esc(p.gramaje)}</div>`:""}${p.ingredientes.length?`<div class="detalle">${esc(p.ingredientes.join(" · "))}</div>`:""}</button>`).join("")||"<p>No hay productos en esta categoría.</p>";
 $("grid").querySelectorAll(".prod").forEach(b=>b.onclick=()=>abrirProducto(S.productos.find(p=>p.id===b.dataset.id)));
 pintarCarrito()}
 function abrirProducto(p){
@@ -270,7 +329,7 @@ S.ventas.push(v);guardar();carrito=[];$("descPct").value=0;$("descEur").value=0;
 pintarCarrito();mostrarTicket(v)};
 function pintarCatalogo(){const q=($("buscarCat").value||"").toLowerCase();
 const lista=S.productos.filter(p=>(p.nombre+" "+p.categoria).toLowerCase().includes(q));
-$("listaCat").innerHTML=lista.map(p=>`<div class="tarjeta"><div class="fila" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+$("listaCat").innerHTML=lista.map(p=>`<div class="tarjeta" style="${colorCat(p.categoria)}"><div class="fila" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
 <span>${p.imagen?`<img src="${p.imagen}" style="width:64px;height:64px;object-fit:cover;border-radius:10px;vertical-align:middle">`:`<span style="font-size:40px">${EMOJI[p.categoria]||"🍽️"}</span>`}
 <b>${p.nombre}</b> · ${p.categoria} · <span class="precio">${eur(p.precio)}</span> ${p.gramaje?"· "+p.gramaje:""} ${p.activo?"":"· (oculto)"}
 <div class="detalle">${p.ingredientes.join(" · ")}</div></span>
