@@ -49,7 +49,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px s
 .ticketPrint .lineaCliente{display:flex;justify-content:space-between;gap:12px;font-size:19px;margin:8px 0}
 .ticketPrint .detCliente{font-size:16px;margin-left:18px}.ticketPrint .sep{border-top:2px dashed #000;margin:12px 0}
 .ticketPrint .totalCliente{display:flex;justify-content:space-between;font-size:28px;font-weight:900}
-.ticketPrint .centro{text-align:center}.ticketPrint .grandeTicket{font-size:21px;font-weight:800}
+.ticketPrint .centro{text-align:center}.ticketPrint .logoTicket{display:block;margin:0 auto 8px;max-width:100%;height:auto;filter:grayscale(1)}.ticketPrint .cabTicket,.ticketPrint .pieTicket{text-align:center;white-space:pre-line;margin:6px 0}.disenoGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.disenoGrid{grid-template-columns:1fr}}.ticketPrint .grandeTicket{font-size:21px;font-weight:800}
 @media print{@page{size:80mm auto;margin:3mm}body{background:#fff}body>*{display:none!important}#modalZona{display:block!important}
 #zonaTicket{display:block!important;position:static;background:none}.modal .caja{box-shadow:none;max-height:none;overflow:visible;width:auto;padding:0}
 button,.no-print{display:none!important}.ticketPrint{border:0;max-width:none;width:72mm;margin:0;padding:2mm;page-break-after:always;break-after:page}
@@ -289,6 +289,23 @@ nav button.act{background:#b9dcee;color:#17394d;box-shadow:inset 0 -3px 0 #4a7a9
 <label>Nombre</label><input id="ajNombre"><label>Teléfono</label><input id="ajTel">
 <label>Web</label><input id="ajWeb"><label>IVA incluido en precios (%)</label><input id="ajIva" type="number" min="0" max="30" step="0.5">
 <button class="grande primario" id="guardarAjustes">💾 Guardar ajustes</button></div>
+<div class="tarjeta"><h2>Diseñar el ticket del cliente</h2>
+<p>Aquí ves y diseñas el ticket: sube el <b>logo de THE FLAMES</b>, escribe la cabecera y el pie, elige qué se muestra y mira la <b>vista previa</b> en directo. El ticket de <b>cocina</b> sigue sin logo ni precios, solo el pedido en grande. Desde «<b>Totales</b>» puedes <b>reimprimir</b> cualquier ticket del día con su número.</p>
+<div class="disenoGrid"><div>
+<label>Logo del ticket</label>
+<div class="dos"><label class="grande" style="text-align:center">📷 Hacer foto<input id="logoCamara" type="file" accept="image/*" capture="environment" class="oculto"></label>
+<label class="grande" style="text-align:center">🖼️ Elegir logo<input id="logoGaleria" type="file" accept="image/*" class="oculto"></label></div>
+<button class="grande" id="quitarLogo" style="margin:8px 0">Quitar logo</button>
+<label>Tamaño del logo: <span id="logoTamVal"></span></label>
+<input id="disLogoTam" type="range" min="40" max="240" step="10">
+<label>Texto de cabecera (debajo del nombre)</label><textarea id="disCabecera" rows="2" placeholder="Barbacoa para eventos"></textarea>
+<label>Texto de pie</label><textarea id="disPie" rows="2"></textarea>
+<label class="check"><input type="checkbox" id="disTel"> Mostrar teléfono</label>
+<label class="check"><input type="checkbox" id="disWeb"> Mostrar web</label>
+<label class="check"><input type="checkbox" id="disIva"> Mostrar IVA incluido</label>
+<button class="grande primario" id="guardarDiseno">💾 Guardar diseño del ticket</button>
+<button class="grande" id="imprimirPrueba" style="margin-top:8px">🖨️ Imprimir ticket de prueba</button>
+</div><div><h3 style="text-align:center">Vista previa del ticket del cliente</h3><div id="vistaPreviaTicket"></div></div></div></div>
 <div class="tarjeta"><h2>Impresión de tickets</h2>
 <p>Al cobrar, «<b>Imprimir ambos</b>» saca primero el <b>ticket de cocina</b> (sin precios, letra grande, ingredientes a quitar, extras y notas) y después el <b>ticket del cliente</b>, los dos con el <b>mismo número de pedido</b>, correlativo cada día y empezando en 1. Formato pensado para ticketera de 80 mm; en el diálogo de impresión elige tu impresora. Desde «Totales» puedes <b>reimprimir ambos</b> en cualquier venta del día.</p></div>
 <div class="tarjeta"><h2>Empleados</h2><div id="listaEmpleados"></div>
@@ -329,11 +346,11 @@ nav button.act{background:#b9dcee;color:#17394d;box-shadow:inset 0 -3px 0 #4a7a9
 <p>En «<b>Totales</b>» eliges el <b>día</b> y ves lo vendido, tickets, ticket medio, efectivo y tarjeta, descuentos, totales <b>por empleado</b> y <b>por hora</b> y los productos más vendidos. Justo debajo de las cifras principales está el «<b>Total general</b>» del día, bien visible, con el desglose contado + tarjeta, y después dos listados separados de ese día, ordenados <b>por hora de menor a mayor</b>: «<b>Contado / efectivo</b>» y «<b>Tarjeta</b>», cada uno con su <b>total</b>. Si un ticket se dividió entre varias personas, cada pago aparece en el listado de su método por su importe; las devoluciones aparecen restando. En cada venta del día puedes <b>reimprimir ambos tickets</b> con su número original, hacer una <b>devolución</b> o <b>anular</b> la venta. Con «<b>⬇️ Exportar ventas CSV</b>» bajas las ventas para abrirlas en Excel.</p></div>
 
 <div class="tarjeta"><h2>6. Ajustes y copia de seguridad</h2>
-<p>En «<b>Ajustes</b>» pones el nombre, teléfono y web que salen en el ticket, el <b>IVA incluido</b> y los <b>empleados</b>. Todo se guarda <b>en este aparato</b> y funciona <b>sin internet</b> tras la primera carga, así que de vez en cuando toca «<b>⬇️ Descargar copia completa</b>» y guarda el archivo: con él se restaura todo en otro aparato.</p>
+<p>En «<b>Ajustes</b>» pones el nombre, teléfono y web que salen en el ticket, el <b>IVA incluido</b> y los <b>empleados</b>. En «<b>Diseñar el ticket del cliente</b>» subes el <b>logo</b> con cámara o galería, ajustas su tamaño, escribes cabecera y pie, muestras u ocultas teléfono, web e IVA, ves la <b>vista previa</b> y tocas «<b>Imprimir ticket de prueba</b>»; guarda con «<b>Guardar diseño del ticket</b>». El ticket de cocina sigue sin logo ni precios. Todo se guarda <b>en este aparato</b> y funciona <b>sin internet</b> tras la primera carga, así que de vez en cuando toca «<b>⬇️ Descargar copia completa</b>» y guarda el archivo: con él se restaura todo en otro aparato.</p>
 <p><b>Primera prueba recomendada:</b> pon precio a dos o tres productos, haz una venta de prueba con un descuento, divide el ticket entre dos personas pagando una en efectivo y otra con tarjeta, e imprime ambos tickets en tu impresora. Si algo sale cortado o pequeño, dímelo y lo ajusto a tu ticketera.</p></div>
 </section>
 </main>
-<footer>TPV THE FLAMES · Versión 7 · Android · Windows · tablet · PC</footer>
+<footer>TPV THE FLAMES · Versión 8 · Android · Windows · tablet · PC</footer>
 <div id="modalZona"></div>
 <script>
 "use strict";
@@ -366,6 +383,9 @@ P("Bebidas","Bebida (editar)",["Vaso/lata"])]}
 let S;try{S=JSON.parse(localStorage.getItem("tpv-flames-v1"))}catch(e){}
 if(!S||!S.productos)S={productos:seed(),ventas:[],empleados:["Yo"],empleado:"Yo",ajustes:{nombre:"THE FLAMES",tel:"722 889 790",web:"www.theflames.es",iva:10}};
 if(!Array.isArray(S.ventas))S.ventas=[];
+const DISENO_DEF={logo:"",logoTam:140,cabecera:"",pie:"¡Gracias!",mostrarTel:true,mostrarWeb:true,mostrarIva:true};
+S.ajustes=S.ajustes||{nombre:"THE FLAMES",tel:"722 889 790",web:"www.theflames.es",iva:10};
+S.ajustes.diseno={...DISENO_DEF,...(S.ajustes.diseno||{})};
 // Numeración correlativa por día: las ventas antiguas sin número del día se numeran por orden dentro de su día.
 (function normalizarNumeros(){const porDia={};
 [...S.ventas].sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).forEach(v=>{
@@ -480,9 +500,10 @@ ${l.sin&&l.sin.length?`<div class="modCocina">❌ SIN: ${esc(l.sin.join(", "))}<
 ${l.extras&&l.extras.length?`<div class="modCocina">➕ EXTRA: ${esc(l.extras.map(e=>e.nombre).join(", "))}</div>`:""}
 ${l.nota?`<div class="notaCocina">⚠️ ${esc(l.nota)}</div>`:""}`).join("")}
 <div class="sep"></div><div class="centro grandeTicket">Pedido Nº ${v.numDia||v.num} · ${esc(S.ajustes.nombre)}</div></section>`}
-function ticketClienteHTML(v){const iva=S.ajustes.iva||0;
-return `<section class="ticketPrint cliente"><div class="centro"><div class="grandeTicket">${esc(S.ajustes.nombre)}</div>
-<div>${esc(S.ajustes.tel)} · ${esc(S.ajustes.web)}</div></div>${cabeceraTicket(v,"🧾 CLIENTE")}
+function ticketClienteHTML(v,d){d={...DISENO_DEF,...(d||S.ajustes.diseno||{})};const iva=S.ajustes.iva||0;
+const contacto=[d.mostrarTel&&S.ajustes.tel,d.mostrarWeb&&S.ajustes.web].filter(Boolean).join(" · ");
+return `<section class="ticketPrint cliente"><div class="centro">${d.logo?`<img class="logoTicket" src="${d.logo}" style="width:${+d.logoTam||140}px" alt="">`:""}<div class="grandeTicket">${esc(S.ajustes.nombre)}</div>
+${d.cabecera?`<div class="cabTicket">${esc(d.cabecera)}</div>`:""}${contacto?`<div>${esc(contacto)}</div>`:""}</div>${cabeceraTicket(v,"🧾 CLIENTE")}
 ${v.lineas.map(l=>`<div class="lineaCliente"><span>${l.qty} × ${esc(l.nombre)}</span><b>${eur(lineaTotal(l))}</b></div>
 ${l.sin&&l.sin.length?`<div class="detCliente">Sin: ${esc(l.sin.join(", "))}</div>`:""}
 ${l.extras&&l.extras.length?`<div class="detCliente">Extras: ${esc(l.extras.map(e=>e.nombre).join(", "))}</div>`:""}
@@ -492,8 +513,8 @@ ${v.desc?`<div class="lineaCliente"><span>Descuento${v.descMotivo?" ("+esc(v.des
 <div class="totalCliente"><span>TOTAL</span><span>${eur(v.total)}</span></div>
 ${(v.pagos&&v.pagos.length?v.pagos:[{importe:v.total,pago:v.pago,entregado:v.entregado}]).map((p,x)=>`<div class="lineaCliente"><span>Pago${v.pagos&&v.pagos.length>1?" "+(x+1):""}: ${p.pago==="efectivo"?"Efectivo":"Tarjeta"}</span><span>${eur(p.importe)}</span></div>
 ${p.pago==="efectivo"&&p.entregado>p.importe?`<div class="detCliente">Entregado ${eur(p.entregado)} · Cambio ${eur(p.entregado-p.importe)}</div>`:""}`).join("")}
-${iva?`<div class="detCliente">IVA incluido (${iva}%): ${eur(v.total-v.total/(1+iva/100))}</div>`:""}
-<div class="sep"></div><div class="centro grandeTicket">¡Gracias!</div></section>`}
+${iva&&d.mostrarIva?`<div class="detCliente">IVA incluido (${iva}%): ${eur(v.total-v.total/(1+iva/100))}</div>`:""}
+${d.pie?`<div class="sep"></div><div class="pieTicket grandeTicket">${esc(d.pie)}</div>`:""}</section>`}
 function imprimirTickets(modo){document.body.classList.remove("print-cocina","print-cliente");
 if(modo!=="ambos")document.body.classList.add("print-"+modo);
 const limpiar=()=>{document.body.classList.remove("print-cocina","print-cliente");window.removeEventListener("afterprint",limpiar)};
@@ -658,11 +679,21 @@ const filas=[["ticket","fecha","hora","empleado","pago","detalle_pagos","estado"
 S.ventas.filter(v=>diaDe(v.fecha)===dia).forEach(v=>filas.push([v.numDia||v.num,diaDe(v.fecha),new Date(v.fecha).toLocaleTimeString("es-ES"),v.empleado,etiquetaPago(v),(v.pagos||[]).map(p=>p.pago+" "+p.importe.toFixed(2).replace(".",",")).join(" | "),v.estado,
 v.bruto.toFixed(2).replace(".",","),v.desc.toFixed(2).replace(".",","),v.total.toFixed(2).replace(".",","),v.lineas.map(l=>l.qty+"x "+l.nombre).join(" | ")]));
 descargar("ventas-"+dia+".csv","\ufeff"+filas.map(f=>f.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(";")).join("\n"),"text/csv")};
+function ventaPrueba(){return{fecha:new Date().toISOString(),empleado:S.empleado||"Yo",numDia:1,bruto:25,desc:0,total:25,pago:"efectivo",entregado:30,pagos:[{importe:25,pago:"efectivo",entregado:30}],lineas:[{qty:1,nombre:"Hamburguesa clásica",precio:15,sin:["Cebolla"],extras:[{nombre:"Queso extra",precio:0}],nota:""},{qty:1,nombre:"Patatas fritas",precio:10,sin:[],extras:[],nota:""}]}}
+function leerDisenoForm(){return{logo:S.ajustes.diseno.logo||"",logoTam:+$("disLogoTam").value||140,cabecera:$("disCabecera").value.trim(),pie:$("disPie").value.trim(),mostrarTel:$("disTel").checked,mostrarWeb:$("disWeb").checked,mostrarIva:$("disIva").checked}}
+function pintarVistaPrevia(){$("logoTamVal").textContent=$("disLogoTam").value+" px";$("vistaPreviaTicket").innerHTML=ticketClienteHTML(ventaPrueba(),leerDisenoForm())}
 function pintarAjustes(){$("ajNombre").value=S.ajustes.nombre;$("ajTel").value=S.ajustes.tel;$("ajWeb").value=S.ajustes.web;$("ajIva").value=S.ajustes.iva;
+const d=S.ajustes.diseno;$("disLogoTam").value=d.logoTam;$("disCabecera").value=d.cabecera;$("disPie").value=d.pie;$("disTel").checked=d.mostrarTel;$("disWeb").checked=d.mostrarWeb;$("disIva").checked=d.mostrarIva;pintarVistaPrevia();
 $("listaEmpleados").innerHTML=S.empleados.map(e=>`<p><b>${e}</b> <button class="grande" style="width:auto" data-emp="${e}">🗑️ Quitar</button></p>`).join("");
 $("listaEmpleados").querySelectorAll("[data-emp]").forEach(b=>b.onclick=()=>{if(S.empleados.length<2)return alert("Debe quedar al menos un empleado.");
 S.empleados=S.empleados.filter(e=>e!==b.dataset.emp);if(!S.empleados.includes(S.empleado))S.empleado=S.empleados[0];guardar();pintarEmpleados();pintarAjustes()})}
-$("guardarAjustes").onclick=()=>{S.ajustes={nombre:$("ajNombre").value.trim()||"THE FLAMES",tel:$("ajTel").value.trim(),web:$("ajWeb").value.trim(),iva:+$("ajIva").value||0};guardar();alert("Ajustes guardados.")};
+$("guardarAjustes").onclick=()=>{S.ajustes={...S.ajustes,nombre:$("ajNombre").value.trim()||"THE FLAMES",tel:$("ajTel").value.trim(),web:$("ajWeb").value.trim(),iva:+$("ajIva").value||0};guardar();pintarVistaPrevia();alert("Ajustes guardados.")};
+["disLogoTam","disCabecera","disPie","disTel","disWeb","disIva"].forEach(id=>$(id).addEventListener("input",pintarVistaPrevia));
+$("guardarDiseno").onclick=()=>{S.ajustes.diseno=leerDisenoForm();guardar();alert("Diseño del ticket guardado.")};
+$("quitarLogo").onclick=()=>{S.ajustes.diseno.logo="";guardar();pintarVistaPrevia()};
+function subirLogo(f){if(!f)return;const img=new Image();img.onload=()=>{const max=600,es=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*es);c.height=Math.round(img.height*es);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);S.ajustes.diseno.logo=c.toDataURL("image/jpeg",.85);guardar();pintarVistaPrevia();URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)}
+$("logoCamara").onchange=e=>subirLogo(e.target.files[0]);$("logoGaleria").onchange=e=>subirLogo(e.target.files[0]);
+$("imprimirPrueba").onclick=()=>{S.ajustes.diseno=leerDisenoForm();guardar();$("modalZona").innerHTML=`<div class="modal" id="zonaTicket"><div class="caja"><h2 class="no-print">🖨️ Ticket de prueba</h2><div class="ticketsPrint">${ticketClienteHTML(ventaPrueba())}</div><button class="grande primario" id="tPrueba" style="margin-top:12px">🖨️ Imprimir prueba</button><button class="grande verde" id="tCerrarPrueba" style="margin-top:8px">‹ Volver</button></div></div>`;$("tPrueba").onclick=()=>imprimirTickets("cliente");$("tCerrarPrueba").onclick=()=>$("modalZona").innerHTML=""};
 $("addEmpleado").onclick=()=>{const n=$("nuevoEmpleado").value.trim();if(n&&!S.empleados.includes(n)){S.empleados.push(n);$("nuevoEmpleado").value="";guardar();pintarEmpleados();pintarAjustes()}};
 $("exportJson").onclick=()=>descargar("tpv-the-flames-copia.json",JSON.stringify(S,null,2),"application/json");
 $("importJson").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);
