@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TPV THE FLAMES</title>
-<meta name="theme-color" content="#1f2937">
+<meta name="theme-color" content="#dceef6">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#1c1917;font-size:18px}
@@ -190,6 +190,31 @@ main{padding:20px}
 .tarjeta h2{font-weight:650;letter-spacing:.6px}
 th{text-transform:uppercase;letter-spacing:.8px;font-size:14px;color:#546e7a}
 }
+
+/* ===== Versión 7: celeste suave elegante en pestañas y categorías ===== */
+@media screen{
+nav{background:#eef6fa;border-bottom:1px solid #a9c8d8}
+nav button{background:#dceef6;color:#294b5e;border-right:1px solid #b8d2df}
+nav button:hover{background:#cfe7f2}
+nav button.act{background:#b9dcee;color:#17394d;box-shadow:inset 0 -3px 0 #4a7a96}
+.cats button{background:#e2f0f7;color:#294b5e;border-color:#a9c8d8}
+.cats button:hover{background:#d3e9f4}
+.cats button.act{background:#b9dcee;color:#17394d;border-color:#7fa9bf;box-shadow:inset 0 -3px 0 #4a7a96}
+.totalGeneral{background:#dceef6;border:1px solid #8fb8cc;border-top:4px solid #4a7a96;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.totalGeneral .etiqueta{font-size:19px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#294b5e}
+.totalGeneral .desglose{font-size:18px;color:#455a64;margin-top:4px}
+.totalGeneral .importe{font-size:46px;font-weight:800;color:#17394d;white-space:nowrap}
+.listadosPago{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.listadoPago{border-left:1px solid #aebbc7;border-top:4px solid #8fb8cc}
+.listadoPago h2{font-size:23px}
+.listadoPago table{font-size:17px}
+.listadoPago th,.listadoPago td{padding:10px 8px;vertical-align:top}
+.listadoPago .horaPago{font-weight:700;white-space:nowrap;color:#294b5e}
+.listadoPago .importePago{text-align:right;font-weight:800;white-space:nowrap}
+.listadoPago .devuelto{color:#546e7a;font-weight:800}
+.listadoPago tfoot td{background:#e2f0f7;border-top:2px solid #8fb8cc;font-size:20px}
+@media(max-width:900px){.listadosPago{grid-template-columns:1fr}}
+}
 </style></head><body>
 <header><h1>TPV THE FLAMES</h1>
 <label>Empleado <select id="empleadoSel" style="width:auto;margin:0"></select></label></header>
@@ -248,6 +273,11 @@ th{text-transform:uppercase;letter-spacing:.8px;font-size:14px;color:#546e7a}
 <div class="dos"><div><label>Día</label><input type="date" id="fechaTot"></div>
 <div><label>&nbsp;</label><button class="grande" id="exportCsv">⬇️ Exportar ventas CSV</button></div></div>
 <div class="kpis" id="kpis"></div>
+<div class="totalGeneral" id="totalGeneral"></div>
+<div class="listadosPago">
+<div class="tarjeta listadoPago"><h2 id="tituloEfectivo">Contado / efectivo</h2><div id="listaEfectivo"></div></div>
+<div class="tarjeta listadoPago"><h2 id="tituloTarjeta">Tarjeta</h2><div id="listaTarjeta"></div></div>
+</div>
 <div class="tarjeta"><h2>Por empleado</h2><div id="porEmpleado"></div></div>
 <div class="tarjeta"><h2>Por hora</h2><div id="porHora"></div></div>
 <div class="tarjeta"><h2>Productos más vendidos</h2><div id="porProducto"></div></div>
@@ -296,14 +326,14 @@ th{text-transform:uppercase;letter-spacing:.8px;font-size:14px;color:#546e7a}
 <p>Si alguien paga una cantidad distinta, escribe ese importe en «<b>Importe de este pago</b>»: se <b>descuenta de lo que queda</b> y arriba ves siempre «<b>Ya pagado</b>» y «<b>Queda por pagar</b>». Para cada pago eliges efectivo o tarjeta y tocas «<b>✅ Registrar este pago</b>». Cuando ya no queda nada, el botón pasa a «<b>✅ Completar cobro</b>» y se imprimen los dos tickets como siempre. Si te equivocas, la papelera 🗑️ quita ese pago.</p></div>
 
 <div class="tarjeta"><h2>5. Totales, devoluciones y reimprimir</h2>
-<p>En «<b>Totales</b>» eliges el <b>día</b> y ves lo vendido, tickets, ticket medio, efectivo y tarjeta, descuentos, totales <b>por empleado</b> y <b>por hora</b> y los productos más vendidos. En cada venta del día puedes <b>reimprimir ambos tickets</b> con su número original, hacer una <b>devolución</b> o <b>anular</b> la venta. Con «<b>⬇️ Exportar ventas CSV</b>» bajas las ventas para abrirlas en Excel.</p></div>
+<p>En «<b>Totales</b>» eliges el <b>día</b> y ves lo vendido, tickets, ticket medio, efectivo y tarjeta, descuentos, totales <b>por empleado</b> y <b>por hora</b> y los productos más vendidos. Justo debajo de las cifras principales está el «<b>Total general</b>» del día, bien visible, con el desglose contado + tarjeta, y después dos listados separados de ese día, ordenados <b>por hora de menor a mayor</b>: «<b>Contado / efectivo</b>» y «<b>Tarjeta</b>», cada uno con su <b>total</b>. Si un ticket se dividió entre varias personas, cada pago aparece en el listado de su método por su importe; las devoluciones aparecen restando. En cada venta del día puedes <b>reimprimir ambos tickets</b> con su número original, hacer una <b>devolución</b> o <b>anular</b> la venta. Con «<b>⬇️ Exportar ventas CSV</b>» bajas las ventas para abrirlas en Excel.</p></div>
 
 <div class="tarjeta"><h2>6. Ajustes y copia de seguridad</h2>
 <p>En «<b>Ajustes</b>» pones el nombre, teléfono y web que salen en el ticket, el <b>IVA incluido</b> y los <b>empleados</b>. Todo se guarda <b>en este aparato</b> y funciona <b>sin internet</b> tras la primera carga, así que de vez en cuando toca «<b>⬇️ Descargar copia completa</b>» y guarda el archivo: con él se restaura todo en otro aparato.</p>
 <p><b>Primera prueba recomendada:</b> pon precio a dos o tres productos, haz una venta de prueba con un descuento, divide el ticket entre dos personas pagando una en efectivo y otra con tarjeta, e imprime ambos tickets en tu impresora. Si algo sale cortado o pequeño, dímelo y lo ajusto a tu ticketera.</p></div>
 </section>
 </main>
-<footer>TPV THE FLAMES · Versión 6 · Android · Windows · tablet · PC</footer>
+<footer>TPV THE FLAMES · Versión 7 · Android · Windows · tablet · PC</footer>
 <div id="modalZona"></div>
 <script>
 "use strict";
@@ -557,6 +587,28 @@ if(nuevo)S.productos.push(p);guardar();$("modalZona").innerHTML="";pintarCatalog
 const diaDe=iso=>iso.slice(0,10);
 const importeMetodo=(v,m)=>v.pagos&&v.pagos.length?r2(v.pagos.filter(p=>p.pago===m).reduce((a,p)=>a+p.importe,0)):(v.pago===m?v.total:0);
 const etiquetaPago=v=>v.pago==="mixto"?"mixto (efectivo+tarjeta)":v.pago;
+const pagosDeVenta=v=>v.pagos&&v.pagos.length?v.pagos:[{pago:v.pago,importe:v.total}];
+const importeNegativo=n=>(n<0?"−":"")+eur(Math.abs(n));
+function movimientosPago(ventas,metodo){
+return [...ventas].sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).flatMap(v=>{
+if(v.estado!=="cobrada"&&v.estado!=="devuelta")return[];
+return pagosDeVenta(v).filter(p=>p.pago===metodo).map(p=>({venta:v,importe:r2(v.estado==="devuelta"?-p.importe:p.importe)}))})}
+function htmlListadoPago(ventas,metodo){
+const movs=movimientosPago(ventas,metodo);
+const total=r2(movs.reduce((a,m)=>a+m.importe,0));
+const cobrado=r2(movs.filter(m=>m.importe>0).reduce((a,m)=>a+m.importe,0));
+const devuelto=r2(-movs.filter(m=>m.importe<0).reduce((a,m)=>a+m.importe,0));
+if(!movs.length)return `<p>Sin pagos ${metodo==="efectivo"?"en contado / efectivo":"con tarjeta"} este día.</p>
+<table><tfoot><tr><td><b>Total</b></td><td class="importePago"><b>${eur(total)}</b></td></tr></tfoot></table>`;
+return `<table><thead><tr><th>Hora</th><th>Ticket</th><th>Empleado</th><th class="importePago">Importe</th></tr></thead>
+<tbody>${movs.map(({venta:v,importe})=>`<tr>
+<td class="horaPago">${new Date(v.fecha).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}</td>
+<td><b>Nº ${v.numDia||v.num}</b>${v.estado==="devuelta"?'<br><span class="devuelto">DEVUELTA</span>':""}
+<div class="detalle">${esc((v.lineas||[]).map(l=>l.qty+"× "+l.nombre).join(", "))}</div></td>
+<td>${esc(v.empleado)}</td>
+<td class="importePago">${importe<0?"−":""}${eur(Math.abs(importe))}</td></tr>`).join("")}</tbody>
+<tfoot>${devuelto?`<tr><td colspan="3">Cobrado ${eur(cobrado)} · Devoluciones −${eur(devuelto)}</td><td class="importePago"></td></tr>`:""}
+<tr><td colspan="3"><b>${devuelto?"Total neto":"Total"}</b></td><td class="importePago"><b>${importeNegativo(total)}</b></td></tr></tfoot></table>`}
 function pintarTotales(){if(!$("fechaTot").value)$("fechaTot").value=new Date().toISOString().slice(0,10);
 const dia=$("fechaTot").value,vs=S.ventas.filter(v=>diaDe(v.fecha)===dia);
 const cob=vs.filter(v=>v.estado==="cobrada"),dev=vs.filter(v=>v.estado==="devuelta");
@@ -568,6 +620,16 @@ $("kpis").innerHTML=[["💶 Neto del día",eur(neto)],["🧾 Tickets",cob.length
 ["Tarjeta",eur(suma(cob,v=>importeMetodo(v,"tarjeta"))-suma(dev,v=>importeMetodo(v,"tarjeta")))],
 ["🏷️ Descuentos",eur(suma(cob,v=>v.desc))],["↩️ Devoluciones",dev.length+" · "+eur(suma(dev,v=>v.total))]]
 .map(([t,v])=>`<div class="kpi">${t}<b>${v}</b></div>`).join("");
+const fechaLegible=new Date(dia+"T12:00:00").toLocaleDateString("es-ES");
+$("tituloEfectivo").textContent="Contado / efectivo · "+fechaLegible;
+$("tituloTarjeta").textContent="Tarjeta · "+fechaLegible;
+$("listaEfectivo").innerHTML=htmlListadoPago(vs,"efectivo");
+$("listaTarjeta").innerHTML=htmlListadoPago(vs,"tarjeta");
+const totalEfectivo=r2(movimientosPago(vs,"efectivo").reduce((a,m)=>a+m.importe,0));
+const totalTarjeta=r2(movimientosPago(vs,"tarjeta").reduce((a,m)=>a+m.importe,0));
+$("totalGeneral").innerHTML=`<div><div class="etiqueta">Total general · ${fechaLegible}</div>
+<div class="desglose">Contado / efectivo ${importeNegativo(totalEfectivo)} + Tarjeta ${importeNegativo(totalTarjeta)}</div></div>
+<div class="importe">${importeNegativo(r2(totalEfectivo+totalTarjeta))}</div>`;
 const emp={};vs.forEach(v=>{emp[v.empleado]=emp[v.empleado]||{n:0,total:0,ef:0,tj:0};
 if(v.estado==="cobrada"){emp[v.empleado].n++;emp[v.empleado].total+=v.total;emp[v.empleado].ef+=importeMetodo(v,"efectivo");emp[v.empleado].tj+=importeMetodo(v,"tarjeta")}
 if(v.estado==="devuelta"){emp[v.empleado].total-=v.total;emp[v.empleado].ef-=importeMetodo(v,"efectivo");emp[v.empleado].tj-=importeMetodo(v,"tarjeta")}});

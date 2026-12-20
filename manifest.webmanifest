@@ -1,1 +1,1 @@
-{"name":"TPV THE FLAMES","short_name":"TPV Flames","lang":"es","start_url":".","scope":".","display":"standalone","background_color":"#eef1f4","theme_color":"#263238","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"background_color":"#eef6fa","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"es","name":"TPV THE FLAMES","scope":".","short_name":"TPV Flames","start_url":".","theme_color":"#dceef6"}
