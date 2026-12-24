@@ -215,6 +215,10 @@ nav button.act{background:#b9dcee;color:#17394d;box-shadow:inset 0 -3px 0 #4a7a9
 .listadoPago tfoot td{background:#e2f0f7;border-top:2px solid #8fb8cc;font-size:20px}
 @media(max-width:900px){.listadosPago{grid-template-columns:1fr}}
 }
+.estadoConexion{padding:10px 14px;font-weight:800;font-size:17px;text-align:center;border-bottom:2px solid #b8d4e3;background:#e2f0f7;color:#17394d}
+.estadoConexion.sin{background:#fef3c7;border-color:#f59e0b;color:#78350f}
+.estadoConexion.preparando{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
+@media print{.estadoConexion{display:none}}
 </style></head><body>
 <header><h1>TPV THE FLAMES</h1>
 <label>Empleado <select id="empleadoSel" style="width:auto;margin:0"></select></label></header>
@@ -225,6 +229,7 @@ nav button.act{background:#b9dcee;color:#17394d;box-shadow:inset 0 -3px 0 #4a7a9
 <button data-tab="ajustes">Ajustes</button>
 <button data-tab="manual">Manual</button>
 </nav>
+<div id="estadoConexion" class="estadoConexion preparando">⏳ Preparando modo sin internet…</div>
 <main>
 <section id="tab-vender">
 <div id="avisoPrecios" class="aviso oculto">⚠️ Los productos están a 0,00 €. Ve a «Catálogo», toca un producto y pon su precio.</div>
@@ -312,6 +317,9 @@ nav button.act{background:#b9dcee;color:#17394d;box-shadow:inset 0 -3px 0 #4a7a9
 <div class="tarjeta"><h2>Empleados</h2><div id="listaEmpleados"></div>
 <label>Nuevo empleado</label><input id="nuevoEmpleado" placeholder="Nombre">
 <button class="grande" id="addEmpleado">➕ Añadir empleado</button></div>
+<div class="tarjeta"><h2>Sin internet e instalar la app</h2>
+<p>Para trabajar <b>sin cobertura</b> (campo, casas rurales): abre la app <b>una vez con internet</b>, espera a ver arriba el aviso verde «<b>✅ Listo para trabajar sin internet</b>» e <b>instálala</b> en este aparato. En Android/Chrome: menú <b>⋮ → Instalar app</b> (o «Añadir a pantalla de inicio»). En Windows/Chrome o Edge: icono de instalar en la barra de direcciones o menú <b>⋮ → Instalar TPV THE FLAMES</b>. Antes del evento, pruébala en <b>modo avión</b>: vender, cobrar, imprimir y ver Totales funciona sin internet y todo queda guardado en el aparato. Ojo: el <b>datáfono de tarjeta</b> necesita su propia cobertura; el TPV solo registra el pago. Sin internet <b>no toques «Actualizar»</b> ni borres los datos del navegador.</p>
+<button class="grande primario oculto" id="btnInstalar">📲 Instalar la app en este aparato</button></div>
 <div class="tarjeta"><h2>Copia de seguridad</h2>
 <p>Todo se guarda en este aparato (funciona sin internet). Haz copia de vez en cuando.</p>
 <button class="grande" id="exportJson">⬇️ Descargar copia completa</button>
@@ -327,6 +335,12 @@ nav button.act{background:#b9dcee;color:#17394d;box-shadow:inset 0 -3px 0 #4a7a9
 <div class="tarjeta"><h2>Manual del TPV THE FLAMES</h2>
 <p>Todo está dentro de la app, sin salir. Las pestañas están <b>arriba del todo</b>: «Vender», «Catálogo», «Totales», «Ajustes» y esta, «Manual». Arriba a la derecha eliges el <b>empleado</b> que está vendiendo.</p>
 <button class="grande primario" onclick="window.print()">🖨️ Imprimir o guardar este manual en PDF</button></div>
+
+<div class="tarjeta"><h2>0. Trabajar sin internet (sin cobertura)</h2>
+<p>El TPV está hecho para vender <b>sin internet</b>: en el campo, en casas rurales o donde no llegue la cobertura. Solo necesita internet <b>la primera vez</b> en cada aparato (y cuando quieras actualizarlo).</p>
+<p><b>Antes de salir, con cobertura:</b> 1) Abre la app y espera a ver arriba el aviso «<b>✅ Listo para trabajar sin internet</b>». 2) <b>Instálala</b>: en Android, menú <b>⋮ de Chrome → Instalar app</b> (o «Añadir a pantalla de inicio»); en Windows, el icono de instalar de la barra de direcciones o menú <b>⋮ → Instalar TPV THE FLAMES</b>. Quedará un icono como una app normal. 3) Haz la prueba: pon el aparato en <b>modo avión</b>, cierra la app, ábrela desde su icono y haz una venta de prueba. Si abre y vende, estás listo.</p>
+<p><b>Sin cobertura funciona todo:</b> vender, descuentos, dividir ticket, cobrar en efectivo con cambio, registrar tarjeta, imprimir los dos tickets (si la impresora está conectada al aparato) y ver Totales. Arriba verás «<b>📴 Sin internet — puedes seguir vendiendo</b>». Las ventas se guardan <b>en el aparato</b> y no se pierden al cerrar la app.</p>
+<p><b>Dos avisos:</b> el <b>datáfono</b> para cobrar con tarjeta necesita su propia cobertura (el TPV solo anota que se pagó con tarjeta); y sin internet <b>no toques «⬆️ Actualizar a la última versión»</b> ni borres los datos/historial del navegador, porque la app guardada se borraría hasta volver a tener cobertura. Actualiza siempre en casa o con buen wifi, y de vez en cuando descarga la <b>copia completa</b> en Ajustes.</p></div>
 
 <div class="tarjeta"><h2>1. Antes de vender: poner los precios</h2>
 <p>La carta viene cargada a <b>0,00 €</b>. Toca arriba «<b>Catálogo</b>», toca un producto, escribe su <b>precio</b> (y si quieres el <b>gramaje</b>, los <b>ingredientes</b>, los <b>extras con su precio</b> y una <b>foto</b> con la cámara o la galería) y guarda. Con «<b>➕ Nuevo producto</b>», arriba del Catálogo, das de alta artículos nuevos; también puedes duplicar, ocultar o borrar productos.</p></div>
@@ -351,7 +365,7 @@ nav button.act{background:#b9dcee;color:#17394d;box-shadow:inset 0 -3px 0 #4a7a9
 <p><b>Primera prueba recomendada:</b> pon precio a dos o tres productos, haz una venta de prueba con un descuento, divide el ticket entre dos personas pagando una en efectivo y otra con tarjeta, e imprime ambos tickets en tu impresora. Si algo sale cortado o pequeño, dímelo y lo ajusto a tu ticketera.</p></div>
 </section>
 </main>
-<footer>TPV THE FLAMES · Versión 9 · Android · Windows · tablet · PC</footer>
+<footer>TPV THE FLAMES · Versión 10 · Android · Windows · tablet · PC</footer>
 <div id="modalZona"></div>
 <script>
 "use strict";
@@ -703,8 +717,20 @@ if(!d.productos||!d.ventas)throw 0;if(confirm("¿Restaurar la copia? Reemplaza p
 catch(x){alert("Ese archivo no es una copia válida del TPV.")}})};
 $("restablecerMenu").onclick=()=>{if(confirm("¿Restablecer la carta THE FLAMES? Se pierden precios y cambios del catálogo (las ventas se quedan).")){S.productos=seed();guardar();pintarVenta();alert("Carta restablecida. Pon los precios en Catálogo.")}};
 $("borrarVentas").onclick=()=>{if(confirm("¿Borrar TODAS las ventas? Haz copia antes si las necesitas.")&&confirm("Seguro, ¿borrar todas las ventas?")){S.ventas=[];guardar();alert("Ventas borradas.")}};
-$("actualizar").onclick=async()=>{if("caches"in window)for(const k of await caches.keys())await caches.delete(k);
+$("actualizar").onclick=async()=>{if(!navigator.onLine){alert("Estás sin internet. No actualices ahora: sigue vendiendo normal y actualiza cuando tengas cobertura o wifi.");return}if(!confirm("Actualizar necesita internet y recargará la app. Tus productos y ventas guardados en este aparato se quedan. ¿Seguir?"))return;if("caches"in window)for(const k of await caches.keys())await caches.delete(k);
 if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();location.reload(true)};
 pintarEmpleados();pintarVenta();guardar();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+let swListo=false;
+function pintarConexion(){const el=$("estadoConexion");if(!el)return;
+if(!navigator.onLine){el.className="estadoConexion sin";el.textContent="📴 Sin internet — puedes seguir vendiendo: todo se guarda en este aparato";return}
+if(swListo){el.className="estadoConexion";el.textContent="✅ Listo para trabajar sin internet · datos guardados en este aparato"}
+else{el.className="estadoConexion preparando";el.textContent="⏳ Preparando modo sin internet… deja la app abierta unos segundos con cobertura"}}
+addEventListener("online",pintarConexion);addEventListener("offline",pintarConexion);pintarConexion();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+let promptInstalar=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptInstalar=e;const b=$("btnInstalar");if(b)b.classList.remove("oculto")});
+const _bi=$("btnInstalar");if(_bi)_bi.onclick=async()=>{if(!promptInstalar){alert("Para instalarla: en Android toca el menú ⋮ de Chrome y luego «Instalar app» o «Añadir a pantalla de inicio». En Windows, el icono de instalar de la barra de direcciones.");return}promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;_bi.classList.add("oculto")};
+addEventListener("appinstalled",()=>{const b=$("btnInstalar");if(b)b.classList.add("oculto")});
+if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{swListo=true;pintarConexion()}).catch(()=>{swListo=false;pintarConexion()});
+navigator.serviceWorker.addEventListener("controllerchange",()=>{swListo=true;pintarConexion()})}
 </script></body></html>
